@@ -31,6 +31,8 @@ Windows가 "PC 보호" 창을 띄우면 **추가 정보 → 실행** 을 누릅�
 | `run_test.bat` | 짧은 시험 기록 (눈 감기/뜨기 15초, 작업 1분). 장비 점검용이며 폴더 이름에 `_TEST` 가 붙습니다 |
 | `run.bat` | 실제 기록 |
 
+**노트북 충전기는 뽑고 배터리로 기록합니다.** 충전기를 꽂은 채 기록하면 60 Hz 전원 잡음이 EEG에 크게 들어갑니다. 시작 전에 배터리가 충분한지 확인합니다.
+
 EEG 장비(TGAM)의 USB 블루투스 동글을 노트북에 꽂으면 Windows 블루투스 페어링 없이 COM 포트가 생깁니다. 설정 화면의 EEG 포트 목록에서 그 포트를 고릅니다.
 
 - COM 번호는 컴퓨터마다 다릅니다(예: 연구자 노트북 COM4, 참가자 컴퓨터 COM8).
@@ -53,6 +55,8 @@ EEG 장비(TGAM)의 USB 블루투스 동글을 노트북에 꽂으면 Windows �
 
 PERCLOS (Percentage of Eyelid Closure) 는 8초 동안 눈이 80% 이상 감겨 있던 시간의 비율입니다.
 중간에 창을 닫아도 그때까지의 기록은 저장됩니다.
+
+작업 구간이 시작되면 기록 폴더 안에 `note_YYYYMMDD.txt`(`notes_template.txt` 양식, 식별번호와 날짜는 미리 채워짐)가 만들어지고 메모장으로 열립니다. 연구자는 기록하는 동안 여기에 메모를 적고 저장(Ctrl+S)합니다.
 
 ## 6. 기록 파일
 
@@ -93,6 +97,7 @@ run_test.bat       짧은 시험 기록
 record.py          화면과 절차
 make_windows.py    8초 라벨 다시 계산
 config.json        기본 설정
+notes_template.txt 연구자 메모 양식
 rec/               EEG 수신, 웹캠 EAR, 라벨 계산
 models/            얼굴 인식 모델 (MediaPipe Face Landmarker)
 tests/             장비 없이 하는 계산 시험 (python -m tests.test_core)

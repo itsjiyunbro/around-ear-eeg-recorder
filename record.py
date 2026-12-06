@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+from datetime import datetime
 import sys
 from pathlib import Path
 
@@ -513,10 +514,28 @@ class App:
         s.log("eye_calibration_live", cal)
 
     # ---------- 5. 작업 ----------
+    def open_note(self):
+        """기록 폴더에 note_YYYYMMDD.txt 를 양식으로 만들고 메모장으로 연다 (이미 있으면 열기만)."""
+        s = self.session
+        try:
+            m = re.search(r"_(\d{8})_\d{6}_", s.session_id)  # 식별번호_YYYYMMDD_HHMMSS_장소
+            date = m.group(1) if m else datetime.now().strftime("%Y%m%d")
+            note = s.dir / f"note_{date}.txt"
+            if not note.exists():
+                tpl = HERE / "notes_template.txt"
+                text = tpl.read_text(encoding="utf-8") if tpl.exists() else "실험자 메모\n"
+                text = text.replace("- 식별번호 / 날짜:", f"- 식별번호 / 날짜: {self.cfg['participant_id']} / {date}", 1)
+                note.write_text(text, encoding="utf-8-sig")
+            if sys.platform == "win32":
+                os.startfile(note)
+        except Exception as e:  # 메모 파일 문제로 기록이 멈추면 안 된다
+            print(f"메모 파일을 열지 못했습니다: {e}")
+
     def show_task(self):
         f = self.screen()
         s = self.session
         s.set_phase("task")
+        self.open_note()
         target = self.cfg["task_min"] * 60
         t0 = clock.now()
         tk.Label(f, text="평소처럼 작업하세요", font=FONT_BIG).pack(anchor="w")
