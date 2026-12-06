@@ -594,12 +594,36 @@ class App:
         tk.Button(row, text="닫기", font=FONT, command=self.root.destroy).pack(side="left", padx=8)
 
 
+def _make_root():
+    """tk.Tk()를 만든다. 실패하면 Tcl/Tk 경로를 이 Python 설치 폴더 것으로 강제로 바꿔 한 번 더 시도한다.
+
+    컴퓨터에 다른 프로그램이 TCL_LIBRARY / TK_LIBRARY 환경 변수를 설정해 두면
+    버전이 다른 Tcl 파일을 읽어 "invalid command name tcl_findLibrary" 오류가 난다.
+    """
+    try:
+        return tk.Tk()
+    except tk.TclError as first:
+        before = {k: os.environ.get(k) for k in ("TCL_LIBRARY", "TK_LIBRARY")}
+        tcl_root = Path(sys.base_prefix) / "tcl"
+        dirs = {"TCL_LIBRARY": tcl_root / f"tcl{tk.TclVersion}", "TK_LIBRARY": tcl_root / f"tk{tk.TkVersion}"}
+        if not all(d.is_dir() for d in dirs.values()):
+            raise
+        for k, d in dirs.items():
+            os.environ[k] = str(d)
+        print(f"Tcl/Tk 경로를 다시 지정합니다: {before} -> {dict((k, str(d)) for k, d in dirs.items())}")
+        try:
+            return tk.Tk()
+        except tk.TclError:
+            print(f"처음 오류: {first}")
+            raise
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", action="store_true", help="절차를 짧게 (작업 1분, 눈 감기/뜨기 15초)")
     ap.add_argument("--fake", action="store_true", help="가짜 EEG·웹캠")
     a = ap.parse_args()
-    root = tk.Tk()
+    root = _make_root()
     App(root, load_config(a.test, a.fake))
     root.mainloop()
 
