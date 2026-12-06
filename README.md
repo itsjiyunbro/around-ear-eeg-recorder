@@ -56,7 +56,7 @@ EEG 장비(TGAM)의 USB 블루투스 동글을 노트북에 꽂으면 Windows �
 PERCLOS (Percentage of Eyelid Closure) 는 8초 동안 눈이 80% 이상 감겨 있던 시간의 비율입니다.
 중간에 창을 닫아도 그때까지의 기록은 저장됩니다.
 
-연구자는 기록하는 동안 `notes_template.txt` 형식으로 메모를 적고, 기록이 끝나면 기록 폴더 안에 날짜를 붙인 이름(예: `note_20261206.txt`)으로 저장합니다.
+작업 구간이 시작되면 기록 폴더 안에 `note_YYYYMMDD.txt`(`notes_template.txt` 양식, 식별번호와 날짜는 미리 채워짐)가 만들어지고 메모장으로 열립니다. 연구자는 기록하는 동안 여기에 메모를 적고 저장(Ctrl+S)합니다.
 
 ## 6. 기록 파일
 
