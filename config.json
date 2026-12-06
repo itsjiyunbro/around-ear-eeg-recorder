@@ -1,0 +1,10 @@
+{
+  "participant_id": "P01",
+  "context": "책상",
+  "task_min": 50,
+  "baseline_closed_s": 60,
+  "baseline_open_s": 60,
+  "com_port": "",
+  "baud": 57600,
+  "camera": 0
+}

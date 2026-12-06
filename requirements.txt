@@ -1,0 +1,4 @@
+numpy
+pyserial
+opencv-python
+mediapipe==1.2.0
