@@ -459,9 +459,11 @@ class App:
         closed_s, open_s = self.cfg["baseline_closed_s"], self.cfg["baseline_open_s"]
         tk.Label(f, text="눈 감기 / 뜨기", font=FONT_BIG).pack(anchor="w")
         tk.Label(f, font=FONT_B, justify="left", text=(
-            f"1. 편하게 앉아 눈을 감고 {closed_s}초 있습니다. 움직이거나 말하지 마세요.\n"
+            f"1. 편하게 앉아 눈을 감고 {closed_s}초 있습니다. 소리가 날 때까지 눈을 꼭 감고 있으세요.\n"
             f"2. 소리가 두 번 나면 눈을 뜨고, 화면 가운데 + 를 {open_s}초 바라봅니다.\n"
             "3. 소리가 한 번 나면 끝입니다.\n\n"
+            "※ 이 동안에는 말하기, 이 악물기, 고개 돌리기를 하지 마세요.\n"
+            "   침 삼키기도 되도록 참아 주세요. 손은 편한 곳에 두고 움직이지 마세요.\n\n"
             "이 구간으로 EEG alpha를 확인하고, 본인의 '뜬 눈'과 '감은 눈' 기준을 잡습니다.")
         ).pack(anchor="w", pady=10)
         tk.Button(f, text="시작 (눈 감기)", font=FONT_B, command=lambda: run()).pack(anchor="w", pady=10)
