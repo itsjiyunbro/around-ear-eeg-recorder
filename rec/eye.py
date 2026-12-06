@@ -58,7 +58,8 @@ class FaceEar:
     def __init__(self, model_path):
         from mediapipe.tasks.python import BaseOptions, vision
         opts = vision.FaceLandmarkerOptions(
-            base_options=BaseOptions(model_asset_path=str(ensure_model(model_path))),
+            # 경로 대신 파일 내용을 넘긴다: MediaPipe는 Windows에서 한글 등이 들어간 경로를 못 연다
+            base_options=BaseOptions(model_asset_buffer=Path(ensure_model(model_path)).read_bytes()),
             running_mode=vision.RunningMode.VIDEO,
             output_facial_transformation_matrixes=True,
             num_faces=1)
