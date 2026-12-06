@@ -13,6 +13,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import tkinter as tk
 from pathlib import Path
@@ -365,6 +366,10 @@ class App:
         pid = self.v_pid.get().strip()
         if not pid:
             messagebox.showwarning("설정", "식별번호를 입력하세요.")
+            return
+        # 식별번호는 폴더 이름에 들어가므로 영문·숫자·_·-만 허용 (프로그램 폴더 밖에 쓰지 않도록)
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,20}", pid):
+            messagebox.showwarning("설정", "식별번호는 영문, 숫자, _, - 만 쓸 수 있습니다. (예: P01)")
             return
         cfg.update(participant_id=pid, context=self.v_ctx.get(), task_min=int(self.v_min.get()),
                    fake_eeg=self.v_fake_eeg.get(), fake_camera=self.v_fake_cam.get(),
