@@ -1,7 +1,10 @@
 @echo off
 chcp 65001 >nul
 cd /d "%~dp0"
-set PY=python
-where py >nul 2>nul && set PY=py -3
-%PY% record.py --test
+if not exist ".venv\Scripts\python.exe" (
+  echo 먼저 install.bat 을 실행해 주세요.
+  pause
+  exit /b 1
+)
+".venv\Scripts\python.exe" record.py --test
 if errorlevel 1 pause
