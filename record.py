@@ -15,11 +15,27 @@ import math
 import os
 import re
 import sys
-import tkinter as tk
 from pathlib import Path
-from tkinter import messagebox, ttk
 
-import numpy as np
+# Python 3.13.0 (Windows) 가상환경에서는 tkinter가 Tcl/Tk 파일을 못 찾는 버그가 있다
+# (CPython issue #125235). 원래 Python 설치 폴더의 tcl 폴더를 직접 알려 준다.
+def _point_tkinter_to_base_python():
+    tcl_root = Path(sys.base_prefix) / "tcl"
+    if not tcl_root.is_dir():
+        return
+    for env, marker in (("TCL_LIBRARY", "init.tcl"), ("TK_LIBRARY", "tk.tcl")):
+        if os.environ.get(env):
+            continue
+        hits = sorted(tcl_root.glob(f"*/{marker}"))
+        if hits:
+            os.environ[env] = str(hits[-1].parent)
+
+
+_point_tkinter_to_base_python()
+import tkinter as tk  # noqa: E402
+from tkinter import messagebox, ttk  # noqa: E402
+
+import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
