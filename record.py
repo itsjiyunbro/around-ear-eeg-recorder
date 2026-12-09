@@ -463,7 +463,7 @@ class App:
             f"1. 편하게 앉아 눈을 감고 {closed_s}초 있습니다. 소리가 날 때까지 눈을 꼭 감고 있으세요.\n"
             f"2. 소리가 두 번 나면 눈을 뜨고, 화면 가운데 + 를 {open_s}초 바라봅니다. 눈을 깜빡여도 됩니다.\n"
             "3. 소리가 한 번 나면 끝입니다.\n\n"
-            "※ 이 동안에는 말하기, 이 악물기, 고개 돌리기를 하지 마세요.\n"
+            "※ 이 동안에는 말하기, 이 악물기, 고개 돌리기, 눈알 굴리기를 하지 마세요.\n"
             "   침 삼키기도 되도록 참아 주세요. 손은 무릎 위에 올리고 움직이지 마세요.\n\n"
             "이 구간으로 EEG alpha를 확인하고, 본인의 '뜬 눈'과 '감은 눈' 기준을 잡습니다.")
         ).pack(anchor="w", pady=10)
@@ -477,8 +477,8 @@ class App:
             big.pack(expand=True)
             cnt = tk.Label(g, font=FONT_B, fg=GREY)
             cnt.pack()
-            steps = [(f"{when}_eyes_closed", closed_s, "눈을 감으세요", ""),
-                     (f"{when}_eyes_open", open_s, "눈을 뜨고 + 를 보세요\n(눈을 깜빡여도 됩니다)", "+")]
+            steps = [(f"{when}_eyes_closed", closed_s, "눈을 감으세요\n(눈알을 굴리지 마세요)", ""),
+                     (f"{when}_eyes_open", open_s, "눈을 뜨고 + 를 보세요\n(눈을 깜빡여도 되지만, 눈알은 굴리지 마세요)", "+")]
 
             def step(i):
                 if i == len(steps):
